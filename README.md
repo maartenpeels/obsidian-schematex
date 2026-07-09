@@ -16,18 +16,9 @@ Render [Schematex](https://schematex.org) diagrams in your Obsidian notes with p
 
 ## Installation
 
-### From Obsidian Community Plugins
-
 1. Open Settings → Community plugins
 2. Search for "Schematex"
 3. Click Install, then Enable
-
-### Manual Installation
-
-1. Download the latest release from [GitHub releases](https://github.com/maartenpeels/obsidian-schematex/releases)
-2. Extract the files to your vault's `.obsidian/plugins/obsidian-schematex/` folder
-3. Reload Obsidian
-4. Enable the plugin in Settings → Community plugins
 
 ## Usage
 
