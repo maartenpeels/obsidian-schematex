@@ -1,6 +1,6 @@
 # Schematex for Obsidian
 
-Render [Schematex](https://schematex.org) diagrams in your Obsidian notes with pan, zoom, fullscreen view, and image export.
+Render [Schematex](https://schematex.js.org/) diagrams in your Obsidian notes with pan, zoom, fullscreen view, and image export.
 
 ![Overview](assets/overview.png)
 
@@ -51,7 +51,7 @@ The diagram will render inline in your note. Hover over the diagram to reveal th
 
 ## Diagram Types
 
-This plugin supports all [Schematex](https://schematex.org) diagram types. See the Schematex documentation for the complete list of available diagrams and their syntax.
+This plugin supports all [Schematex](https://schematex.js.org/) diagram types. See the Schematex documentation for the complete list of available diagrams and their syntax.
 
 ## Settings
 
