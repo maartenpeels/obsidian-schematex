@@ -26,8 +26,6 @@ export class PanZoomController {
     this.baseWidth = parseFloat(content.style.width) || content.clientWidth;
     this.baseHeight = parseFloat(content.style.height) || content.clientHeight;
 
-    viewport.style.touchAction = "none";
-    viewport.style.cursor = "grab";
     this.render();
 
     viewport.addEventListener("pointerdown", this.onPointerDown, { signal });
@@ -75,7 +73,7 @@ export class PanZoomController {
       base: this.transform,
     };
     tryCapture(this.viewport, event.pointerId);
-    this.viewport.style.cursor = "grabbing";
+    this.viewport.classList.add("is-grabbing");
     event.preventDefault();
   };
 
@@ -95,7 +93,7 @@ export class PanZoomController {
     if (!d || event.pointerId !== d.id) return;
     tryRelease(this.viewport, event.pointerId);
     this.drag = undefined;
-    this.viewport.style.cursor = "grab";
+    this.viewport.classList.remove("is-grabbing");
   };
 
   private onWheel = (event: WheelEvent): void => {
@@ -123,7 +121,8 @@ export class PanZoomController {
 
   private render(): void {
     if (this.frame !== undefined) return;
-    this.frame = requestAnimationFrame(() => {
+    const win = this.viewport.ownerDocument.defaultView ?? activeWindow;
+    this.frame = win.requestAnimationFrame(() => {
       this.frame = undefined;
       const { x, y, scale } = this.transform;
       this.content.style.width = `${this.baseWidth * scale}px`;
@@ -134,7 +133,8 @@ export class PanZoomController {
 
   private cancelFrame(): void {
     if (this.frame !== undefined) {
-      cancelAnimationFrame(this.frame);
+      const win = this.viewport.ownerDocument.defaultView ?? activeWindow;
+      win.cancelAnimationFrame(this.frame);
       this.frame = undefined;
     }
   }

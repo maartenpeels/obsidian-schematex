@@ -22,24 +22,24 @@ export function svgToBlob(svg: SVGSVGElement): Blob {
 }
 
 /** Trigger a browser download of `blob` as `filename`. */
-export function downloadBlob(blob: Blob, filename: string): void {
+export function downloadBlob(blob: Blob, filename: string, win: Window = activeWindow): void {
   const url = URL.createObjectURL(blob);
   try {
-    const a = document.createElement("a");
+    const a = win.document.createElement("a");
     a.href = url;
     a.download = filename;
     a.rel = "noopener";
-    a.style.display = "none";
-    document.body.appendChild(a);
+    a.classList.add("schematex-visually-hidden");
+    win.document.body.appendChild(a);
     a.click();
     a.remove();
   } finally {
     // Revoke on the next tick so the click has a chance to start the download.
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+    win.setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 }
 
 /** Serialize and download an SVG element as a `.svg` file. */
 export function downloadSvg(svg: SVGSVGElement, baseName: string): void {
-  downloadBlob(svgToBlob(svg), `${baseName}.svg`);
+  downloadBlob(svgToBlob(svg), `${baseName}.svg`, svg.ownerDocument?.defaultView ?? activeWindow);
 }

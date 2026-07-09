@@ -2,6 +2,10 @@
  * Minimal hand-written mock of the `obsidian` module for tests. Only the
  * surface the plugin actually touches is implemented. Aliased in place of the
  * real module (which only exists inside the app) via `vitest.config.ts`.
+ *
+ * `activeDocument`/`activeWindow` are ambient globals in real Obsidian (set by
+ * the app, declared via `declare global` in obsidian's own types) rather than
+ * module exports — they're polyfilled onto `globalThis` in `test/setup.ts`.
  */
 
 export class Component {

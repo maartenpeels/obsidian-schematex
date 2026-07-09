@@ -1,3 +1,8 @@
+/* Utility */
+.schematex-visually-hidden {
+  display: none;
+}
+
 .schematex-diagram {
   padding: 0.5rem 0;
 }

@@ -11,14 +11,18 @@ export type RenderOutcome =
  * `renderResult` (never throws) and parses the returned SVG string into a live
  * element via `DOMParser` — no `innerHTML`, no regex.
  */
-export function renderDiagram(source: string, config: SchematexConfig): RenderOutcome {
+export function renderDiagram(
+  source: string,
+  config: SchematexConfig,
+  doc: Document = activeDocument,
+): RenderOutcome {
   const result = renderResult(source, config);
 
   if (decideRender(result.status) === "error") {
     return { kind: "error", diagnostics: result.diagnostics };
   }
 
-  const svg = parseSvg(result.svg);
+  const svg = parseSvg(result.svg, doc);
   if (!svg) {
     return {
       kind: "error",
@@ -45,7 +49,7 @@ export function renderDiagram(source: string, config: SchematexConfig): RenderOu
  * to `text/html` for environments — like happy-dom in tests — where SVG parsing
  * isn't fully implemented.
  */
-export function parseSvg(svgString: string, doc: Document = document): SVGSVGElement | null {
+export function parseSvg(svgString: string, doc: Document = activeDocument): SVGSVGElement | null {
   const parser = new DOMParser();
 
   const asSvg = parser.parseFromString(svgString, "image/svg+xml");
@@ -59,7 +63,7 @@ export function parseSvg(svgString: string, doc: Document = document): SVGSVGEle
   const asHtml = parser.parseFromString(svgString, "text/html");
   const svg = asHtml.body?.querySelector("svg");
   if (!svg) return null;
-  return doc.importNode(svg, true) as unknown as SVGSVGElement;
+  return doc.importNode(svg, true);
 }
 
 /**
@@ -67,19 +71,23 @@ export function parseSvg(svgString: string, doc: Document = document): SVGSVGEle
  * button to copy the offending source. Uses standard DOM so it works outside
  * Obsidian (tests) as well as in it.
  */
-export function buildErrorBlock(source: string, diagnostics: SchematexDiagnostic[]): HTMLElement {
-  const el = document.createElement("div");
+export function buildErrorBlock(
+  source: string,
+  diagnostics: SchematexDiagnostic[],
+  doc: Document = activeDocument,
+): HTMLElement {
+  const el = doc.createElement("div");
   el.className = "schematex-error";
 
   const errors = countErrors(diagnostics);
-  const header = document.createElement("div");
+  const header = doc.createElement("div");
   header.className = "schematex-error-header";
-  const strong = document.createElement("strong");
+  const strong = doc.createElement("strong");
   strong.textContent =
     errors > 0 ? `Schematex error${errors > 1 ? "s" : ""}` : "Schematex could not render this diagram";
   header.appendChild(strong);
 
-  const copyBtn = document.createElement("button");
+  const copyBtn = doc.createElement("button");
   copyBtn.type = "button";
   copyBtn.className = "schematex-copy-btn";
   copyBtn.textContent = "Copy source";
@@ -91,7 +99,7 @@ export function buildErrorBlock(source: string, diagnostics: SchematexDiagnostic
 
   const message = formatDiagnostics(diagnostics);
   if (message) {
-    const pre = document.createElement("pre");
+    const pre = doc.createElement("pre");
     pre.className = "schematex-error-body";
     pre.textContent = message;
     el.appendChild(pre);
@@ -101,8 +109,11 @@ export function buildErrorBlock(source: string, diagnostics: SchematexDiagnostic
 }
 
 /** Build a small warning badge summarising non-fatal diagnostics. */
-export function buildWarningBadge(diagnostics: SchematexDiagnostic[]): HTMLElement {
-  const el = document.createElement("div");
+export function buildWarningBadge(
+  diagnostics: SchematexDiagnostic[],
+  doc: Document = activeDocument,
+): HTMLElement {
+  const el = doc.createElement("div");
   el.className = "schematex-warning";
   el.setAttribute("role", "status");
   const count = diagnostics.length;

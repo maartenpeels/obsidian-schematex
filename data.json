@@ -2,6 +2,6 @@
   "zoomControls": "hover",
   "maxHeight": 500,
   "fitMode": "fit-contain",
-  "themeSource": "default",
+  "themeSource": "auto",
   "scrollBehavior": "zoom-needs-modifier"
 }

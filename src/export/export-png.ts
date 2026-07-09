@@ -30,7 +30,7 @@ export function svgToPngBlob(svg: SVGSVGElement, scale = DEFAULT_PNG_SCALE): Pro
     const image = new Image();
     image.onload = () => {
       try {
-        const canvas = document.createElement("canvas");
+        const canvas = (svg.ownerDocument ?? activeDocument).createElement("canvas");
         canvas.width = Math.max(1, Math.round(width * scale));
         canvas.height = Math.max(1, Math.round(height * scale));
         const ctx = canvas.getContext("2d");
@@ -64,5 +64,5 @@ export async function downloadPng(
   scale = DEFAULT_PNG_SCALE,
 ): Promise<void> {
   const blob = await svgToPngBlob(svg, scale);
-  downloadBlob(blob, `${baseName}.png`);
+  downloadBlob(blob, `${baseName}.png`, svg.ownerDocument?.defaultView ?? activeWindow);
 }

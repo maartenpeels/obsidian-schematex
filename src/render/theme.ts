@@ -19,7 +19,7 @@ export function resolveTheme(themeSource: ThemeSource, isDark: boolean): Schemat
 }
 
 /** True when the document is in Obsidian's dark mode. */
-export function isDarkMode(doc: Document = document): boolean {
+export function isDarkMode(doc: Document = activeDocument): boolean {
   return doc.body.classList.contains("theme-dark");
 }
 

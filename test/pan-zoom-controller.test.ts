@@ -100,4 +100,17 @@ describe("PanZoomController", () => {
     expect(content.style.height).toBe("60px");
     expect(content.style.transform).toBe("translate3d(0px, 0px, 0)");
   });
+
+  it("toggles the is-grabbing class across a drag", async () => {
+    const { viewport, content, abort } = build();
+    new PanZoomController(viewport, content, OPTS, abort.signal);
+
+    viewport.dispatchEvent(
+      new PointerEvent("pointerdown", { pointerId: 1, button: 0, clientX: 10, clientY: 10 }),
+    );
+    expect(viewport.classList.contains("is-grabbing")).toBe(true);
+
+    viewport.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    expect(viewport.classList.contains("is-grabbing")).toBe(false);
+  });
 });

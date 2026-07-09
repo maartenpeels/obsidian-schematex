@@ -57,7 +57,9 @@ export class DiagramViewport {
 
     const { zoomControls } = this.options.settings;
     if (zoomControls !== "never") {
-      root.appendChild(buildToolbar(this.toolbarActions(), zoomControls === "always"));
+      root.appendChild(
+        buildToolbar(this.toolbarActions(), zoomControls === "always", this.container.ownerDocument),
+      );
     }
 
     this.observeResize();
@@ -78,10 +80,11 @@ export class DiagramViewport {
   }
 
   private buildDom(): { root: HTMLElement; content: HTMLElement } {
-    const root = document.createElement("div");
+    const doc = this.container.ownerDocument;
+    const root = doc.createElement("div");
     root.className = "schematex-viewport";
 
-    const content = document.createElement("div");
+    const content = doc.createElement("div");
     content.className = "schematex-content";
 
     this.svg.removeAttribute("width");
@@ -116,7 +119,7 @@ export class DiagramViewport {
       if (containerWidth > 0 && fit.contentWidth < containerWidth) {
         this.root.style.width = `${fit.contentWidth}px`;
       } else {
-        this.root.style.width = "";
+        this.root.style.removeProperty("width");
       }
     }
     this.controller?.setBaseSize(fit.contentWidth, fit.contentHeight);

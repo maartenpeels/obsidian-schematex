@@ -48,10 +48,11 @@ export class DiagramRenderChild extends MarkdownRenderChild {
     wrapper.classList.add("schematex-diagram");
     wrapper.setAttribute("data-diagram-type", detectDiagramType(this.source));
 
-    const outcome = renderDiagram(this.source, buildConfig(settings, isDarkMode()));
+    const doc = this.containerEl.ownerDocument;
+    const outcome = renderDiagram(this.source, buildConfig(settings, isDarkMode(doc)), doc);
 
     if (outcome.kind === "error") {
-      wrapper.appendChild(buildErrorBlock(this.source, outcome.diagnostics));
+      wrapper.appendChild(buildErrorBlock(this.source, outcome.diagnostics, doc));
       return;
     }
 
@@ -65,7 +66,7 @@ export class DiagramRenderChild extends MarkdownRenderChild {
     this.viewport.mount();
 
     if (outcome.warnings.length > 0) {
-      wrapper.appendChild(buildWarningBadge(outcome.warnings));
+      wrapper.appendChild(buildWarningBadge(outcome.warnings, doc));
     }
   }
 
