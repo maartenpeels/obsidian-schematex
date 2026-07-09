@@ -112,6 +112,12 @@ export class DiagramViewport {
 
     if (!fillContainer) {
       this.root.style.height = `${fit.viewportHeight}px`;
+      const containerWidth = this.container.clientWidth || 0;
+      if (containerWidth > 0 && fit.contentWidth < containerWidth) {
+        this.root.style.width = `${fit.contentWidth}px`;
+      } else {
+        this.root.style.width = "";
+      }
     }
     this.controller?.setBaseSize(fit.contentWidth, fit.contentHeight);
     if (!this.controller) {

@@ -26,43 +26,42 @@ Create a fenced code block with the `schematex` language identifier:
 
 ````markdown
 ```schematex
-genogram {
-  person "John" {
-    birth 1950
-  }
-  person "Jane" {
-    birth 1952
-  }
-  marriage "John" "Jane" {
-    date 1975
-  }
-}
+comparison "Cloud provider — managed services"
+mode: matrix
+option "AWS"
+option "GCP"
+option "Azure"
+criterion "Free tier"
+  AWS: "12 months"
+  GCP: "Always-free"
+  Azure: "12 months"
+criterion "Serverless GPU"
+  AWS: partial
+  GCP: yes
+  Azure: partial
 ```
 ````
 
-The diagram will render inline in your note. Click the toolbar icons to:
+The diagram will render inline in your note. Hover over the diagram to reveal the toolbar with:
 
-- 🔍 Fit to view
-- ↔️ Toggle fullscreen
-- 💾 Export as SVG or PNG
+- **Zoom out** / **Zoom in**: Adjust zoom level
+- **Reset view**: Fit diagram to viewport
+- **Fullscreen**: View diagram in fullscreen mode
+- **Export**: Download as SVG or PNG
 
-## Supported Diagram Types
+## Diagram Types
 
-Schematex supports multiple specialized diagram types:
-
-- **Genogram**: Family relationship diagrams
-- **Circuit**: Electrical circuit diagrams
-- **Ladder**: PLC ladder logic diagrams
-- **Fishbone**: Cause-and-effect diagrams
-- **And more**: See [Schematex documentation](https://schematex.org) for the full list
+This plugin supports all [Schematex](https://schematex.org) diagram types. See the Schematex documentation for the complete list of available diagrams and their syntax.
 
 ## Settings
 
 Configure the plugin in Settings → Schematex:
 
-- **Default zoom level**: Set initial zoom for new diagrams
-- **Theme**: Choose light, dark, or auto (follows Obsidian theme)
-- **Export quality**: Adjust PNG export resolution
+- **Zoom controls**: Show toolbar always, on hover, or never
+- **Max inline height**: Maximum height for inline diagrams (in pixels)
+- **Default fit**: How diagrams scale initially (fit width, fit within height, or actual size)
+- **Theme**: Diagram theme - auto follows Obsidian's light/dark mode, or choose a specific theme
+- **Scroll behavior**: Configure how scrolling works over diagrams
 
 ## Development
 
