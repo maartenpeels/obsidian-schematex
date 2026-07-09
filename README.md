@@ -82,6 +82,10 @@ npm run typecheck
 npm run build
 ```
 
+## Privacy
+
+Obsidian flags this plugin for clipboard access. Schematex only *writes* to the clipboard, and only when you click "Copy source" on a diagram's error message, to let you copy the offending diagram source (e.g. to report a bug or fix the syntax). It never reads the clipboard and never accesses it automatically.
+
 ## License
 
 AGPL-3.0-only
