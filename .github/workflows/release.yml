@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'manifest.json'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Get version from manifest
+        id: version
+        run: |
+          VERSION=$(jq -r '.version' manifest.json)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Version: $VERSION"
+
+      - name: Check if version changed
+        id: version_check
+        run: |
+          git diff HEAD^ HEAD -- manifest.json > /dev/null 2>&1
+          if [ $? -eq 0 ]; then
+            PREV_VERSION=$(git show HEAD^:manifest.json | jq -r '.version')
+            CURR_VERSION=$(jq -r '.version' manifest.json)
+            if [ "$PREV_VERSION" != "$CURR_VERSION" ]; then
+              echo "changed=true" >> $GITHUB_OUTPUT
+              echo "Version changed from $PREV_VERSION to $CURR_VERSION"
+            else
+              echo "changed=false" >> $GITHUB_OUTPUT
+              echo "Version unchanged"
+            fi
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "manifest.json added or significantly changed"
+          fi
+
+      - name: Check if release exists
+        if: steps.version_check.outputs.changed == 'true'
+        id: release_check
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "Release $VERSION already exists"
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "Release $VERSION does not exist"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup Node.js
+        if: steps.version_check.outputs.changed == 'true' && steps.release_check.outputs.exists == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.version_check.outputs.changed == 'true' && steps.release_check.outputs.exists == 'false'
+        run: npm ci
+
+      - name: Build plugin
+        if: steps.version_check.outputs.changed == 'true' && steps.release_check.outputs.exists == 'false'
+        run: npm run build
+
+      - name: Create release
+        if: steps.version_check.outputs.changed == 'true' && steps.release_check.outputs.exists == 'false'
+        run: |
+          VERSION=${{ steps.version.outputs.version }}
+
+          # Extract changelog for this version if CHANGELOG.md exists
+          if [ -f "CHANGELOG.md" ]; then
+            NOTES=$(sed -n "/## \[$VERSION\]/,/## \[/p" CHANGELOG.md | sed '1d;$d' | sed '/^$/d' || echo "")
+          fi
+
+          # Fallback to simple release notes if no changelog or empty
+          if [ -z "$NOTES" ]; then
+            NOTES="Release version $VERSION"
+          fi
+
+          gh release create "$VERSION" \
+            --title "v$VERSION" \
+            --notes "$NOTES" \
+            main.js \
+            manifest.json \
+            styles.css 2>/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}
