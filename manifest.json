@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-schematex",
+  "name": "Schematex",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Render Schematex diagrams (genogram, circuit, ladder, fishbone, ...) in your notes with pan, zoom, fullscreen and image export.",
+  "author": "Maarten Peels",
+  "authorUrl": "https://github.com/maartenpeels",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,7 @@
+{
+  "zoomControls": "hover",
+  "maxHeight": 500,
+  "fitMode": "fit-contain",
+  "themeSource": "default",
+  "scrollBehavior": "zoom-needs-modifier"
+}

@@ -1,0 +1,147 @@
+.schematex-diagram {
+  padding: 0.5rem 0;
+}
+
+.schematex-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--background-secondary);
+  cursor: grab;
+  touch-action: none;
+}
+
+.schematex-viewport.is-grabbing,
+.schematex-viewport:active {
+  cursor: grabbing;
+}
+
+.schematex-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.schematex-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Toolbar */
+.schematex-toolbar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.schematex-viewport:hover .schematex-toolbar,
+.schematex-viewport:focus-within .schematex-toolbar,
+.schematex-toolbar.is-always-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.schematex-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.schematex-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.schematex-btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* Error block */
+.schematex-error {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  background: var(--background-modifier-error);
+  color: var(--text-error);
+  font-size: 0.875em;
+}
+
+.schematex-error-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.schematex-copy-btn {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85em;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  cursor: pointer;
+}
+
+.schematex-copy-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.schematex-error-body {
+  margin: 0;
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Warning badge (partial render) */
+.schematex-warning {
+  margin-top: 0.25rem;
+  font-size: 0.8em;
+  color: var(--text-warning, var(--text-muted));
+  cursor: default;
+}
+
+/* Fullscreen modal */
+.schematex-fullscreen-modal {
+  width: 90vw;
+  max-width: none;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.schematex-fullscreen-modal .modal-close-button {
+  z-index: 2;
+}
+
+.schematex-fullscreen-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  display: block;
+}
+
+.schematex-fullscreen-content .schematex-viewport {
+  border-radius: 0;
+  background: transparent;
+  height: 100%;
+}
